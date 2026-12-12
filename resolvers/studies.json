@@ -1,0 +1,737 @@
+{
+  "checked": "2026-12-12",
+  "provider": "Europe PMC",
+  "studies": {
+    "triton": [
+      {
+        "pmid": "42945148",
+        "title": "River Plastic Retention and Export across Europe",
+        "date": "2026-11-01",
+        "authors": [
+          {
+            "name": "Miranda Stibora",
+            "orcid": "0009-0002-6624-1408",
+            "institution": "Wageningen University and Research"
+          },
+          {
+            "name": "Tim H M van Emmerik",
+            "orcid": "0000-0002-4773-9107",
+            "institution": "Wageningen University and Research"
+          },
+          {
+            "name": "Daniel González-Fernández",
+            "institution": "University Marine Research Institute INMAR"
+          },
+          {
+            "name": "Albrecht Weerts",
+            "orcid": "0000-0002-3249-8363"
+          },
+          {
+            "name": "Miguel J Sánchez-Guerrero-Hernández",
+            "institution": "University Marine Research Institute INMAR"
+          },
+          {
+            "name": "Gert Everaert",
+            "orcid": "0000-0003-4305-0617",
+            "institution": "Flanders Marine Institute"
+          },
+          {
+            "name": "Kryss Waldschläger",
+            "orcid": "0000-0002-4120-0733",
+            "institution": "Wageningen University and Research"
+          }
+        ]
+      },
+      {
+        "pmid": "41585480",
+        "title": "River plastic hotspot detection from space",
+        "date": "2025-12-29",
+        "authors": [
+          {
+            "name": "Ámbar Pérez-García",
+            "orcid": "0000-0002-2943-6348",
+            "institution": "University of Las Palmas de Gran Canaria"
+          },
+          {
+            "name": "Graciela Amanda",
+            "institution": "Wageningen University"
+          },
+          {
+            "name": "José F López",
+            "institution": "University of Las Palmas de Gran Canaria"
+          },
+          {
+            "name": "Marc Rußwurm",
+            "institution": "Wageningen University"
+          },
+          {
+            "name": "Tim H M van Emmerik",
+            "orcid": "0000-0002-4773-9107",
+            "institution": "Wageningen University"
+          }
+        ]
+      },
+      {
+        "pmid": "40673108",
+        "title": "Uncertainties in Visual Observations of Floating Riverine Plastic",
+        "date": "2025-06-06",
+        "authors": [
+          {
+            "name": "Paul Vriend",
+            "orcid": "0000-0002-4008-8612",
+            "institution": "Leiden University"
+          },
+          {
+            "name": "Thijs Bosker",
+            "institution": "Leiden University"
+          },
+          {
+            "name": "Yvette Mellink",
+            "orcid": "0000-0003-4838-8932",
+            "institution": "Wageningen University and Research"
+          },
+          {
+            "name": "Frank Collas",
+            "orcid": "0000-0001-9197-2590",
+            "institution": "Radboud University"
+          },
+          {
+            "name": "Felipe Moscoso Cruz"
+          },
+          {
+            "name": "Nadieh Kamp"
+          },
+          {
+            "name": "Sylvia Drok"
+          },
+          {
+            "name": "Martina G Vijver",
+            "orcid": "0000-0003-2999-1605",
+            "institution": "Leiden University"
+          }
+        ]
+      },
+      {
+        "pmid": "37191752",
+        "title": "Amsterdam urban water system as entry point of river plastic pollution",
+        "date": "2023-05-16",
+        "authors": [
+          {
+            "name": "Paolo Tasseron",
+            "orcid": "0000-0002-2007-3456",
+            "institution": "Wageningen University and Research"
+          },
+          {
+            "name": "Finn Begemann",
+            "institution": "Wageningen University and Research"
+          },
+          {
+            "name": "Nonna Joosse",
+            "institution": "Wageningen University and Research"
+          },
+          {
+            "name": "Martine van der Ploeg",
+            "institution": "Wageningen University and Research"
+          },
+          {
+            "name": "Joppe van Driel",
+            "institution": "Amsterdam Institute for Advanced Metropolitan Solutions"
+          },
+          {
+            "name": "Tim van Emmerik",
+            "institution": "Wageningen University and Research"
+          }
+        ]
+      },
+      {
+        "pmid": "37118393",
+        "title": "Machine learning-based detection and mapping of riverine litter utilizing Sentinel-2 imagery",
+        "date": "2023-04-28",
+        "authors": [
+          {
+            "name": "Ahmed Mohsen",
+            "orcid": "0000-0001-7193-9945",
+            "institution": "University of Szeged"
+          },
+          {
+            "name": "Tímea Kiss",
+            "institution": "University of Szeged"
+          },
+          {
+            "name": "Ferenc Kovács",
+            "orcid": "0000-0001-7944-8921",
+            "institution": "University of Szeged"
+          }
+        ]
+      }
+    ],
+    "terra": [
+      {
+        "pmid": "43021753",
+        "title": "Inferring geographic origin in genebank accessions from genome-wide SNP variation: A barley case study",
+        "date": "2026-12-01",
+        "authors": [
+          {
+            "name": "Stefanie Lück",
+            "orcid": "0000-0003-0536-835X",
+            "institution": "Leibniz-Institut für Pflanzengenetik und Kulturpflanzenforschung (IPK)"
+          },
+          {
+            "name": "Martin Mascher",
+            "orcid": "0000-0001-6373-6013",
+            "institution": "Leibniz-Institut für Pflanzengenetik und Kulturpflanzenforschung (IPK)"
+          },
+          {
+            "name": "Uwe Scholz",
+            "orcid": "0000-0001-6113-3518",
+            "institution": "Leibniz-Institut für Pflanzengenetik und Kulturpflanzenforschung (IPK)"
+          },
+          {
+            "name": "Dimitar K Douchkov",
+            "orcid": "0000-0001-6603-4930",
+            "institution": "Leibniz-Institut für Pflanzengenetik und Kulturpflanzenforschung (IPK)"
+          }
+        ]
+      },
+      {
+        "pmid": "43028996",
+        "title": "Pomological and Molecular Characterization of Pear Cultivars in the German Fruit Genebank",
+        "date": "2026-11-01",
+        "authors": [
+          {
+            "name": "Lea Broschewitz",
+            "orcid": "0009-0009-9200-4001",
+            "institution": "Julius Kühn Institute (JKI)-Federal Research Centre for Cultivated Plants"
+          },
+          {
+            "name": "Henryk Flachowsky",
+            "orcid": "0000-0003-1440-1895",
+            "institution": "Julius Kühn Institute (JKI)-Federal Research Centre for Cultivated Plants"
+          },
+          {
+            "name": "Erik Schulte"
+          },
+          {
+            "name": "Stefanie Reim",
+            "orcid": "0000-0002-5901-6328",
+            "institution": "Julius Kühn Institute (JKI)-Federal Research Centre for Cultivated Plants"
+          },
+          {
+            "name": "Monika Höfer",
+            "orcid": "0000-0002-2765-8975",
+            "institution": "Julius Kühn Institute (JKI)-Federal Research Centre for Cultivated Plants"
+          }
+        ]
+      },
+      {
+        "pmid": "42075420",
+        "title": "Molecular Labelling Tool for Cereal Genetic Resources Management Derived from Barley and Tetraploid Wheat Genebank-Genomics Projects",
+        "date": "2026-04-16",
+        "authors": [
+          {
+            "name": "Workie Zegeye",
+            "orcid": "0009-0008-7387-9235",
+            "institution": "University of Gondar"
+          },
+          {
+            "name": "Amanda Burridge",
+            "orcid": "0000-0002-0140-5523",
+            "institution": "University of Bristol"
+          },
+          {
+            "name": "Ajay Siluveru",
+            "orcid": "0000-0001-5078-661X"
+          },
+          {
+            "name": "Simon Orford",
+            "orcid": "0009-0007-0049-576X"
+          },
+          {
+            "name": "Liz Sayers"
+          },
+          {
+            "name": "Richard Goram"
+          },
+          {
+            "name": "Richard Horler"
+          },
+          {
+            "name": "Gary Barker",
+            "orcid": "0000-0002-9018-9526",
+            "institution": "University of Bristol"
+          }
+        ]
+      },
+      {
+        "pmid": "41830563",
+        "title": "Scaling up orphan crop research: genebank genetics highlight geographic structure in cultivated cowpea from 10 617 global accessions",
+        "date": "2026-03-01",
+        "authors": [
+          {
+            "name": "Sofie Pearson",
+            "orcid": "0000-0002-0353-3481",
+            "institution": "The University of Queensland"
+          },
+          {
+            "name": "Adrian Hathorn",
+            "orcid": "0000-0001-6652-1421",
+            "institution": "The University of Queensland"
+          },
+          {
+            "name": "Shichao Sun",
+            "orcid": "0000-0003-1449-645X",
+            "institution": "Guangdong Laboratory of Lingnan Modern Agriculture"
+          },
+          {
+            "name": "Alan Cruickshank",
+            "orcid": "0000-0002-7982-1746"
+          },
+          {
+            "name": "Tracey Shatte",
+            "orcid": "0009-0007-4396-3498"
+          },
+          {
+            "name": "Paulino Munisse",
+            "institution": "Mozambique Institute of Agricultural Research"
+          },
+          {
+            "name": "Mercy Macharia Wairimu",
+            "orcid": "0000-0001-8698-8934",
+            "institution": "Institute of Plant Sciences"
+          },
+          {
+            "name": "Joann Conner",
+            "orcid": "0000-0003-3825-0147",
+            "institution": "University of Georgia"
+          }
+        ]
+      },
+      {
+        "pmid": "41608607",
+        "title": "Leveraging sensor technologies for seed phenotyping by genebanks",
+        "date": "2026-01-13",
+        "authors": [
+          {
+            "name": "Kioumars Ghamkhar",
+            "orcid": "0000-0002-2633-1911",
+            "institution": "New Zealand (NZ) Bioeconomy Science Institute - AgResearch Group"
+          },
+          {
+            "name": "David Rousseau",
+            "institution": "Université d'Angers"
+          }
+        ]
+      }
+    ],
+    "aether": [
+      {
+        "pmid": "42871707",
+        "title": "Validation of PurpleAir PM2.5 Sensors in Temperate Urban Environments",
+        "date": "2026-09-18",
+        "authors": [
+          {
+            "name": "Charles C Sylvester",
+            "institution": "Villanova University"
+          },
+          {
+            "name": "Nathaniel D Hauenstein",
+            "institution": "Villanova University"
+          },
+          {
+            "name": "Kabindra M Shakya",
+            "orcid": "0000-0002-7035-7019",
+            "institution": "Villanova University"
+          }
+        ]
+      },
+      {
+        "pmid": "42590763",
+        "title": "Limitations of Environmental Extrapolation in Low-Cost Carbon Monoxide and Fine Particulate Matter Sensors",
+        "date": "2026-08-06",
+        "authors": [
+          {
+            "name": "Sean Benjamin",
+            "institution": "University of Colorado at Boulder"
+          },
+          {
+            "name": "Evan R Coffey",
+            "orcid": "0000-0001-5511-9111",
+            "institution": "University of Colorado at Boulder"
+          },
+          {
+            "name": "Caroline Frischmon",
+            "institution": "University of Colorado at Boulder"
+          },
+          {
+            "name": "Michael Hannigan",
+            "institution": "University of Colorado at Boulder"
+          }
+        ]
+      },
+      {
+        "pmid": "42451548",
+        "title": "Application of Stationary IoT Sensor Networks to Reduce Exposure to Particulate Matter During Local Hotspot Events in a Megacity: A Fireworks Case Study",
+        "date": "2026-07-07",
+        "authors": [
+          {
+            "name": "Sangwon Bang",
+            "orcid": "0009-0003-9846-964X",
+            "institution": "Korea Institute of Science and Technology (KIST)"
+          },
+          {
+            "name": "Kyung Hwan Kim",
+            "orcid": "0000-0003-1379-800X",
+            "institution": "Korea Institute of Science and Technology (KIST)"
+          },
+          {
+            "name": "Kwang-Rae Kim",
+            "orcid": "0000-0003-2966-8111",
+            "institution": "Seoul Research Institute of Public Health and Environment"
+          },
+          {
+            "name": "Hyun-Ju Ha",
+            "orcid": "0000-0002-2202-7939",
+            "institution": "Seoul Research Institute of Public Health and Environment"
+          },
+          {
+            "name": "Jong-Cheol Yoon",
+            "institution": "Seoul Research Institute of Public Health and Environment"
+          },
+          {
+            "name": "Heejung Jung",
+            "orcid": "0000-0003-0366-7284",
+            "institution": "University of California"
+          },
+          {
+            "name": "Meehye Lee",
+            "institution": "Korea University"
+          },
+          {
+            "name": "Seung-Bok Lee",
+            "orcid": "0009-0006-3948-0250",
+            "institution": "Korea Institute of Science and Technology (KIST)"
+          }
+        ]
+      },
+      {
+        "pmid": "42380334",
+        "title": "PM2.5 performance analysis under varying imputation strategies for incomplete sensor data",
+        "date": "2026-06-30",
+        "authors": [
+          {
+            "name": "Rumaisa Chowdhury",
+            "institution": "Queen's University"
+          },
+          {
+            "name": "Naveed Ejaz",
+            "orcid": "0000-0003-1295-4787",
+            "institution": "University of Ulster"
+          },
+          {
+            "name": "Salimur Choudhury",
+            "institution": "Queen's University"
+          }
+        ]
+      },
+      {
+        "pmid": "41876497",
+        "title": "Advanced reusable SAW-based particulate matter sensor with microheater and porous microstructured filter membrane for simultaneous PM10 and PM2.5 detection",
+        "date": "2026-03-24",
+        "authors": [
+          {
+            "name": "Faisal Nawaz",
+            "institution": "Ajou University"
+          },
+          {
+            "name": "Nuriddin Tavakkalov",
+            "institution": "Ajou University"
+          },
+          {
+            "name": "Keekeun Lee",
+            "institution": "Ajou University"
+          }
+        ]
+      }
+    ],
+    "ignis": [
+      {
+        "pmid": "43092616",
+        "title": "FSD-YOLO26: A Fire and Smoke Detection Method Based on YOLO26 for Forest Wildfire Detection",
+        "date": "2026-11-12",
+        "authors": [
+          {
+            "name": "Dan Shan",
+            "orcid": "0009-0007-2495-9530",
+            "institution": "Shenyang Jianzhu University"
+          },
+          {
+            "name": "Zanqi Qiu",
+            "institution": "Shenyang Jianzhu University"
+          },
+          {
+            "name": "Carlos Ferran",
+            "orcid": "0000-0002-4078-7018",
+            "institution": "Governors State University"
+          },
+          {
+            "name": "Xuan Tong",
+            "institution": "Shenyang Jianzhu University"
+          },
+          {
+            "name": "Dongming Liu",
+            "orcid": "0000-0001-6382-3168",
+            "institution": "Shenyang Jianzhu University"
+          }
+        ]
+      },
+      {
+        "pmid": "42655426",
+        "title": "SpaSE-UNet3D: Sensor-Driven Wildfire Detection and Progression Prediction from VIIRS Multispectral Imagery",
+        "date": "2026-08-12",
+        "authors": [
+          {
+            "name": "Nikolaos Mavros",
+            "orcid": "0009-0009-7292-1822",
+            "institution": "University of Thessaly"
+          },
+          {
+            "name": "Dimitrios Katsaros",
+            "orcid": "0000-0003-3473-4187",
+            "institution": "University of Thessaly"
+          }
+        ]
+      },
+      {
+        "pmid": "42590662",
+        "title": "LRM-YOLO: A Lightweight YOLOv10n-Based Model for Forest Fire Smoke Detection in UAV Images",
+        "date": "2026-08-03",
+        "authors": [
+          {
+            "name": "Yong Liu",
+            "orcid": "0009-0007-2691-9997",
+            "institution": "XinJiang University"
+          },
+          {
+            "name": "Shaochen Jiang",
+            "orcid": "0009-0001-2135-5084",
+            "institution": "XinJiang University"
+          },
+          {
+            "name": "Yongming Li",
+            "orcid": "0000-0003-3116-1811",
+            "institution": "XinJiang University"
+          },
+          {
+            "name": "Jiajun Chen",
+            "orcid": "0009-0001-3300-0408",
+            "institution": "XinJiang University"
+          }
+        ]
+      },
+      {
+        "pmid": "42280960",
+        "title": "ASCA-YOLO: Adaptive Sparse and Context-Aware YOLO Algorithm for Forest Wildfire Detection",
+        "date": "2026-05-29",
+        "authors": [
+          {
+            "name": "Yu Hao",
+            "institution": "Shandong University"
+          },
+          {
+            "name": "Kangning Wang",
+            "institution": "Shandong University"
+          },
+          {
+            "name": "Li Zhang",
+            "orcid": "0000-0003-0074-9030",
+            "institution": "Shandong University"
+          },
+          {
+            "name": "Zibo Yuan",
+            "institution": "Shandong University"
+          }
+        ]
+      },
+      {
+        "pmid": "42346892",
+        "title": "Unsupervised Wildfire Detection Using Multispectral MTG-FCI Data: A Feasibility Study",
+        "date": "2026-05-27",
+        "authors": [
+          {
+            "name": "Alessandro Mercatini",
+            "orcid": "0009-0009-8068-8944",
+            "institution": "Italian Institute for Environmental Protection and Research (ISPRA)"
+          },
+          {
+            "name": "Nazario Tartaglione",
+            "orcid": "0000-0002-9863-4161",
+            "institution": "Italian Institute for Environmental Protection and Research (ISPRA)"
+          }
+        ]
+      }
+    ],
+    "nereus": [
+      {
+        "pmid": "43101686",
+        "title": "Casting-Derived PVA/PDMS Janus Membranes with Stable Photothermal Conversion for Solar Desalination",
+        "date": "2026-11-10",
+        "authors": [
+          {
+            "name": "Shuqing Piao",
+            "institution": "Seoul National University"
+          },
+          {
+            "name": "Zhuomin Jiang",
+            "institution": "Seoul National University"
+          },
+          {
+            "name": "Sun Ha Paek",
+            "institution": "Seoul National University Hospital"
+          },
+          {
+            "name": "Kangwon Lee",
+            "orcid": "0000-0001-5745-313X",
+            "institution": "Seoul National University"
+          },
+          {
+            "name": "Yuanzhe Piao",
+            "orcid": "0000-0002-1505-236X",
+            "institution": "Seoul National University"
+          }
+        ]
+      },
+      {
+        "pmid": "42781314",
+        "title": "Thermal analysis, experimental validation, and performance evaluation of a single slope passive solar desalination unit for Bahrain",
+        "date": "2026-09-01",
+        "authors": [
+          {
+            "name": "Wajid Ali Khan",
+            "institution": "Bahrain Polytechnic"
+          },
+          {
+            "name": "Fawaz Jalal",
+            "institution": "Bahrain Polytechnic"
+          },
+          {
+            "name": "Faisal Al Harbi",
+            "institution": "Bahrain Polytechnic"
+          }
+        ]
+      },
+      {
+        "pmid": "42819848",
+        "title": "Bioinspired Coiled Composite Hydrogel Evaporator with Carbonized Hair for Efficient Solar Desalination and Salt Rejection",
+        "date": "2026-08-18",
+        "authors": [
+          {
+            "name": "Yi Liu",
+            "institution": "Fujian Agriculture and Forestry University"
+          },
+          {
+            "name": "Liqiang Zhang",
+            "institution": "Fujian Agriculture and Forestry University"
+          },
+          {
+            "name": "Haoqi Ni",
+            "institution": "Fujian Agriculture and Forestry University"
+          },
+          {
+            "name": "Shuozhen Chen",
+            "institution": "Fujian Agriculture and Forestry University"
+          },
+          {
+            "name": "Ran Li",
+            "institution": "Fujian Agriculture and Forestry University"
+          },
+          {
+            "name": "Jiaxian Zheng",
+            "institution": "Fujian Agriculture and Forestry University"
+          },
+          {
+            "name": "Xiangfeng Lin",
+            "institution": "Fujian Agriculture and Forestry University"
+          },
+          {
+            "name": "Weiwei Zhao",
+            "orcid": "0000-0001-9708-4252",
+            "institution": "University of Birmingham"
+          }
+        ]
+      },
+      {
+        "pmid": "42609672",
+        "title": "High-performance solar desalination enabled by a MoS2-LSCF nanocomposite photothermal fabric",
+        "date": "2026-08-17",
+        "authors": [
+          {
+            "name": "Muneerah Alomar",
+            "institution": "College of Science"
+          },
+          {
+            "name": "Lamia Abu El Maati",
+            "institution": "College of Science"
+          },
+          {
+            "name": "Muhammad Sultan Irshad",
+            "institution": "Ministry of Education Key Laboratory of Green Preparation and Application for Functional Materials"
+          },
+          {
+            "name": "Naila Arshad",
+            "institution": "Ministry of Education Key Laboratory of Green Preparation and Application for Functional Materials"
+          },
+          {
+            "name": "Afraa Alotaibi",
+            "institution": "College of Science"
+          },
+          {
+            "name": "Van-Duong Dao",
+            "orcid": "0000-0001-8729-7377"
+          }
+        ]
+      },
+      {
+        "pmid": "42482808",
+        "title": "Hydrogel-driven solar desalination: integrating material innovation with interfacial water transport",
+        "date": "2026-07-21",
+        "authors": [
+          {
+            "name": "Tholkappiyan Ramachandran",
+            "orcid": "0000-0001-6729-5227",
+            "institution": "College of Science"
+          },
+          {
+            "name": "Bathina Chaitanya"
+          },
+          {
+            "name": "Ramesh Kumar Raji",
+            "orcid": "0000-0002-4637-0870",
+            "institution": "College of Science"
+          },
+          {
+            "name": "Vadivelan Subramaniyan",
+            "orcid": "0000-0003-2134-9730",
+            "institution": "Karpaga Vinayaga College of Engineering and Technology"
+          },
+          {
+            "name": "Shanmugavel Chinnathambi",
+            "orcid": "0000-0001-9550-5367"
+          },
+          {
+            "name": "Ganesan Subramanian",
+            "orcid": "0000-0002-0164-759X"
+          },
+          {
+            "name": "Karthishwaran Kandhan",
+            "institution": "College of Agriculture and Veterinary Medicine"
+          },
+          {
+            "name": "Renuka Seenivasan",
+            "orcid": "0000-0001-6370-1769",
+            "institution": "Higher Colleges of Technology Abu Dhabi Baniyas Campus"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "triton": {
+    "headline": "Trace a load of river plastic",
+    "focus": "Follow plastic from the river to the recycling plant.",
+    "teams": [
+      "RiverRecycle",
+      "PROTEGO"
+    ],
+    "tie": "Both work in Ghana",
+    "person": "Paolo Facco",
+    "role": "Project director, PROTEGO",
+    "source": "https://projectprotego.org/",
+    "ask": "Could a litter map and a collection log use the same site IDs? Try it on one month of pickups in Accra.",
+    "asset": "Plastic intake log",
+    "columns": "period_start,period_end,site,collection_batch_id,plastic_collected_kg,intake_receipt_id,plastic_accepted_kg,plastic_rejected_kg,unmatched_kg,public_source_url,review_status,limitations"
+  },
+  "terra": {
+    "headline": "Compare seed collections",
+    "focus": "Help crop researchers spot overlap between seed collections.",
+    "teams": [
+      "INTA",
+      "AGROSAVIA"
+    ],
+    "tie": "Documented maize collaboration",
+    "person": "Diego Szwarc",
+    "role": "Maize pest research, INTA Montecarlo",
+    "source": 0,
+    "ask": "Can the two institutes compare one crop by accession ID, origin and trial site before planning new trials?",
+    "asset": "Seed comparison sheet",
+    "columns": "crop,holding_institute,accession_id,origin,trial_site,trial_season,observed_trait,public_catalogue_url,match_evidence,limitations"
+  },
+  "aether": {
+    "headline": "Find the gaps in local air data",
+    "focus": "Find out which communities can see what they breathe.",
+    "teams": [
+      "Stockholm University",
+      "Indian Institute of Science"
+    ],
+    "tie": "Co-produced a rainwater dataset",
+    "person": "Krishnakant Budhavant",
+    "role": "Field sampling and analysis, Hanimaadhoo",
+    "source": 1,
+    "ask": "Which local particle monitor could supply an hourly record alongside the two teams’ rainfall measurements?",
+    "asset": "Sensor coverage sheet",
+    "columns": "station_id,month_utc,instrument,calibration_date,expected_hours,valid_pm25_hours,missing_days,public_source_url,limitations"
+  },
+  "ignis": {
+    "headline": "Time a wildfire alert",
+    "focus": "Measure the time between a fire alert and a crew’s arrival.",
+    "teams": [
+      "ALERTCalifornia",
+      "Watch Duty"
+    ],
+    "tie": "Both track fires in North America",
+    "person": "Neal Driscoll",
+    "role": "Director, ALERTCalifornia",
+    "source": "https://alertcalifornia.org/new-collaboration-expands-capabilities-and-enhances-natural-disaster-resilience/",
+    "ask": "Can a public camera record and an alert timeline be matched to a dispatch report for one past fire?",
+    "asset": "Incident timeline",
+    "columns": "public_incident_id,first_detection_utc,public_alert_utc,dispatch_utc,arrival_utc,alert_source_url,dispatch_source_url,limitations"
+  },
+  "nereus": {
+    "headline": "Count water delivered",
+    "focus": "Trace drinking water from a desalination plant to households.",
+    "teams": [
+      "UNDP Yemen",
+      "GARWAP"
+    ],
+    "tie": "Partners on the Burr plant",
+    "person": "Auke Lootsma",
+    "role": "UNDP Yemen representative at launch, 2022",
+    "source": 0,
+    "ask": "Can the project team and rural water authority match one month of operating hours to water delivered in Burr?",
+    "asset": "Water delivery log",
+    "columns": "plant,month,operating_hours,downtime_hours,output_m3,distributed_m3,households_served,operating_log_url,distribution_source_url,limitations"
+  }
+}

@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // Renders site/data/*.json from the Commons + run log + registry.
-// This is the only bridge between the engine and Resolution Live:
-// if it is not in the Commons or the run log, it does not appear on a screen.
+// Source-backed field work and the Europe PMC snapshot stay separate from engine runs.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -23,6 +22,17 @@ const dataDir = path.join(SITE, "data");
 fs.mkdirSync(dataDir, { recursive: true });
 
 const reviews = readJson(path.join(LABS, "resolvers/reviews.json"), {});
+const index = readJson(path.join(LABS, "resolvers/studies.json"));
+const exchanges = readJson(path.join(LABS, "resolvers/exchanges.json"));
+fs.mkdirSync(path.join(SITE, "assets"), {recursive:true});
+fs.copyFileSync(path.join(HERE,"discovery.mjs"),path.join(SITE,"assets/discovery.js"));
+fs.writeFileSync(path.join(SITE,"assets/papers.js"),fs.readFileSync(path.join(HERE,"papers.mjs"),"utf8").replace("./discovery.mjs","./discovery.js"));
+for (const [id,e] of Object.entries(exchanges)) {
+  if(typeof e.source === "number") e.source=reviews[id].sources[e.source].url;
+  fs.writeFileSync(path.join(dataDir,id+"-worksheet.csv"),e.columns+"\n");
+  delete e.columns;
+}
+fs.writeFileSync(path.join(dataDir,"exchange.json"),JSON.stringify({...index,exchanges},null,2)+"\n");
 const quality = readJsonl(path.join(LABS, "runs/quality.jsonl"));
 const runLog = readJsonl(path.join(LABS, "runs/log.jsonl"));
 

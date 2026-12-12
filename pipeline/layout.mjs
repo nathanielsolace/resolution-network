@@ -21,7 +21,7 @@ export function link(url, label) {
 export const sources = list => `<div class="sources">${(list || []).map(s => link(s.url || s, s.label)).join("")}</div>`;
 export const metric = (number, label, href) => `<a href="${esc(href)}"><strong>${esc(number)}</strong><span>${esc(label)}</span></a>`;
 export const mark = `<a class="brand" href="/"><span aria-hidden="true" class="mark"></span>Resolution Network</a>`;
-const nav = [["/#resolvers","Resolvers"],["/live","Dashboard"],["/impact","Impact plan"],["/protocol","Method"],["/funding","Funding"]];
+const nav = [["/#resolvers","Resolvers"],["/live","Dashboard"],["/exchange","Exchange"],["/impact","Impact plan"],["/protocol","Method"],["/funding","Funding"]];
 export function page(file, title, desc, content, extra="") {
   const path = file === "index" ? "/" : "/" + file;
   const html = `<!doctype html>
@@ -42,7 +42,7 @@ export function page(file, title, desc, content, extra="") {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%2307070c' stroke='%23e8eaf2' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23e8eaf2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/resolution.css">
+<link rel="stylesheet" href="/assets/resolution.css">\n<link rel="stylesheet" href="/assets/exchange.css">
 <script defer src="/assets/orbs.js"></script>
 <script defer src="/assets/network.js"></script>
 ${extra}

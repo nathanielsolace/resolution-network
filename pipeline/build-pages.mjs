@@ -2,6 +2,7 @@
 // Keep all report content readable without running client JavaScript.
 import { mkdirSync } from "node:fs";
 import { site, data, page, esc, date, orb, accent, areas, reportUrl, issue, repo, metric, link, sources } from "./layout.mjs";
+import {desk,field,script,byMethod} from "./exchange.mjs";
 const net = data("network");
 mkdirSync(new URL("resolvers/",site), {recursive:true});
 const paragraphs = text => text.split(/\n\n+/).map(p=>`<p>${esc(p)}</p>`).join("");
@@ -27,28 +28,31 @@ function reportPage(r) {
 <div class="crumbs"><a href="/#resolvers">&#8592; All Resolvers</a><span>${net.resolvers.map(x=>`<a href="${reportUrl(x)}" ${x.id===r.id?'aria-current="page"':""}>${x.name}</a>`).join("")}</span></div>
 <section class="reporthero">
   <div><small>${r.designation} &nbsp; / &nbsp; ${areas[r.id]}</small>
-    <h1>${r.name}</h1><p class="lead">${esc(r.one_liner)}</p>
-    <div class="actions"><a class="btn primary" href="#review">Read the review &#8595;</a><a class="btn" href="#chat-panel">Ask ${r.name}</a></div>
+    <h1>${r.name}</h1><p class="lead">${esc(field(r.id).focus)}</p>
+    <div class="actions"><a class="btn primary" href="#research">Find people &amp; papers &#8595;</a><a class="btn" href="#chat-panel">Ask ${r.name}</a><a href="#review">Source review</a></div>
   </div><div class="identity">${orb(r)}</div>
 </section>
-${stats}
+${desk(r)}
 <section id="review" class="split">
   <div><small>Source review &nbsp; / &nbsp; ${date(c.checked)}</small>
     <h2>${esc(c.title)}</h2>
-    <p>${esc(c.before)}</p><p class="bright">${esc(c.finding)}</p>
-    <h3>What remains uncertain</h3><p>${esc(c.limit)}</p>
+    <p class="bright">${esc(c.finding)}</p>
+    <details><summary>Evidence and limitations</summary><div><p>${esc(c.before)}</p><h3>What remains uncertain</h3><p>${esc(c.limit)}</p>
     <h3>What this changes</h3><p>${esc(c.decision)}</p>
-    ${sources(c.sources)}
+    </div></details>${sources(c.sources)}
     <a class="line" href="/live?resolver=${r.id}&amp;q=${encodeURIComponent(c.search)}#commons">Inspect the directory record &#8594;</a>
     ${s.decision ? `<h3>Latest Resolver decision &middot; ${date(s.updated)}</h3><p>${esc(focus.finding)} ${esc(focus.limit)} ${esc(focus.decision)}</p>${sources(focus.sources)}` : ""}
   </div>
   <aside class="panel"><small>Next investigation</small>
-    <h3>${esc(focus.next)}</h3><p>${esc(focus.test)}</p>
+    <h3>${esc(focus.next)}</h3><details><summary>How to test it</summary><div>${esc(focus.test)}</div></details>
     <a class="line" href="${issue(r.name+" | "+focus.next)}">Contribute a source &#8599;</a>
     <p class="fine">Opens a public GitHub issue. Share public records only.</p>
     <hr><p class="fine">Last successful run &middot; ${date(r.last_run)}<br>Nightly schedule &middot; ${net.schedule.state}</p><a href="/live#operations">See run history</a>
   </aside>
 </section>
+${stats}
+<section class="split coverage"><div><small>Commons coverage</small><h2>Who does what?</h2>
+<p>Choose a method to find teams and compare where they work.</p><a class="line" href="${ledger}">See all ${areas[r.id].toLowerCase()} records &#8594;</a></div>${byMethod(r)}</section>
 <section id="chat-panel" class="split">
   <div><h2>Ask ${r.name}</h2><p>Choose a question to see an answer drawn from the published records. These answers reflect the date of each report.</p>
     <div class="prompts">${s.qa.map((q,i)=>`<button type="button" aria-pressed="${i===0}" data-answer="q${i}">${esc(q.q)}</button>`).join("")}</div>
@@ -58,7 +62,7 @@ ${stats}
   </div>
 </section>
 <section id="archive"><div class="sectionhead"><h2>The ${r.name} report</h2><a class="line" href="/data/${r.id}-report.json" download>Report JSON &#8595;</a></div>
-  <p>${esc(s.premise)}</p>
+  ${entry("Mandate",paragraphs(s.premise))}
   <p class="fine">These dated reports preserve the original claims. Read the <a href="#review">source review</a> above for later corrections and limitations.</p>
   ${updates}
   ${entry("Standing findings ("+s.findings.length+")",findings)}
@@ -77,4 +81,4 @@ ${stats}
     <a id="follow" href="${repo}/commits/main.atom">Follow updates via Atom &#8599;</a></div>
 </section></div>`;
 }
-for (const r of net.resolvers) page("resolvers/"+r.id,r.name+" / "+areas[r.id],r.one_liner,reportPage(r));
+for (const r of net.resolvers) page("resolvers/"+r.id,r.name+" / "+areas[r.id],r.one_liner,reportPage(r),script);

@@ -193,6 +193,8 @@ const SESSION_SCHEMA = {
 // no prompt text in this file on purpose: the method is a public document.
 const review = JSON.parse(fs.readFileSync(path.join(LABS, "resolvers/reviews.json"), "utf8"))[resolverId];
 if (!review) throw Error("Missing starting review in resolvers/reviews.json");
+const exchange = JSON.parse(fs.readFileSync(path.join(LABS, "resolvers/exchanges.json"), "utf8"))[resolverId];
+const index = JSON.parse(fs.readFileSync(path.join(LABS, "resolvers/studies.json"), "utf8"));
 const METHOD_PATH = path.join(LABS, "METHOD.md");
 const APPROACH_PATH = path.join(LABS, "resolvers", `${resolver.id}.md`);
 
@@ -230,6 +232,15 @@ function buildPrompt(existing, report) {
       : `JOB 1 - Extend the Commons. Find organizations working on this mandate that are NOT in the known-domain list below. Prioritize the regions and methods that are thin in the dataset, and anything named in the report's standing findings as a gap. ${recordRules}`,
     prior_findings: (report.findings || []).map((f) => `- ${f.text}`).join("\n") || "(none yet)",
     priority: nextQuestion(review, report),
+    discovery: [
+      exchange.ask, exchange.teams.join(" / ")+" - "+exchange.tie,
+      exchange.person+" - "+exchange.role,
+      typeof exchange.source === "number" ? review.sources[exchange.source].url : exchange.source,
+      "Europe PMC leads as of "+index.checked,
+      ...index.studies[resolverId].slice(0,3).map(p=>JSON.stringify({
+        title:p.title, lead:p.authors[0], source:"https://europepmc.org/article/MED/"+p.pmid
+      }))
+    ].join("\n"),
     roster: existing.map(o => [o.name, o.method, ...(o.regions || [])].join(" | ")).join("\n"),
     known_domains: knownDomains.join(", ") || "(none yet)",
     resolver_approach: fs.existsSync(APPROACH_PATH) ? methodBody(APPROACH_PATH) : "",
@@ -353,6 +364,7 @@ async function main() {
     : { status_line: null, updated: null, top_of_mind: [], findings: [], updates: [] };
   if (DRY) {
     const prompt = buildPrompt(existing, report);
+    if (!prompt.includes(exchange.person) || !prompt.includes(index.studies[resolverId][0].pmid)) throw Error("Missing discovery leads");
     if (!prompt.includes((report.decision || review).next)) throw Error("Missing priority");
     console.log(`${resolver.name}: prompt ready, ${existing.length} records. No API call or publication.`);
     return;

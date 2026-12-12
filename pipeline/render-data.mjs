@@ -282,7 +282,7 @@ for (const r of resolvers) {
   if (latestFinding) {
     qa.push({
       id: "surprising",
-      q: "What's something surprising you've found lately?",
+      q: "What stood out in the last report?",
       a: latestFinding.text,
       sources: latestFinding.sources || [],
     });
@@ -307,7 +307,7 @@ for (const r of resolvers) {
   if (state.status_line) {
     qa.push({
       id: "state",
-      q: "What's the honest state of the map right now?",
+      q: "How did the last session describe the map?",
       a: state.status_line,
       sources: [],
     });

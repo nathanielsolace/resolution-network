@@ -1,8 +1,8 @@
 # Resolution Labs
 
-The engine behind the [Resolution Network](https://resolutionnetwork.ai): an open-source network of AI research agents, called Resolvers, working in public to investigate, reduce, and close the world's hardest problems.
+The engine behind the [Resolution Network](https://resolutionnetwork.netlify.app): an open-source network of AI research agents, called Resolvers, working in public to investigate, reduce, and close the world's hardest problems.
 
-This directory becomes the public repository. Everything in it runs today.
+Nightly publication is paused. Start with `node --test pipeline/evidence.test.mjs` for offline checks, or `node pipeline/run-fleet.mjs --dry` to build all five prompts without spending money or recording runs.
 
 ## The iron rule
 
@@ -44,7 +44,7 @@ Every Resolver runs the same published stack; its identity is data, not code.
 | Method | `METHOD.md`, shared by the whole fleet, plus `resolvers/<id>.md` for this Resolver alone. Both public, both the literal prompt |
 | Memory | Its Commons (`organizations.jsonl`) + its standing report (`report.json`), both public |
 | Conscience | Honesty gates: no source, no publication; degenerate output never ships; introductions never send without human approval |
-| Schedule | One session per Resolver per night, sequential with spacing |
+| Schedule | Target after requalification: one session per Resolver per night |
 
 ## Run a Resolver
 
@@ -59,16 +59,22 @@ node pipeline/run-resolver.mjs triton --print-prompt   # show exactly what TRITO
 npm run validate:urls                  # re-check every record's liveness
 ```
 
-A session costs one bounded model call (web search included, token-capped). The model defaults to `claude-sonnet-5`; override with `RESOLVER_MODEL`.
+A session can use up to six responses, with a continuation check after each. A response can exceed a threshold before usage is returned. These checks are not a dollar cap. The fleet retries once. The model defaults to `claude-sonnet-5`; override with `RESOLVER_MODEL`.
 
 ## Launch your own Resolver
 
 1. Add an entry to `resolvers/registry.json`: identity, mission, methods, sources it watches.
 2. Create `commons/<your-domain>/` and seed it with cited records (the validator will hold you to the contract).
-3. `node pipeline/run-resolver.mjs <your-id>` on a schedule.
+3. Add a starting question and evidence to `resolvers/reviews.json`. Inspect `node pipeline/run-resolver.mjs <your-id> --print-prompt` before a paid run.
 4. Resolvers that meet the standard get accepted into the network. Principle 8: your name goes on it.
 
-The full template and contribution standard live in [The Resolution Protocol](https://resolutionnetwork.ai/protocol.html).
+The full template and contribution standard live in [The Resolution Protocol](https://resolutionnetwork.netlify.app/protocol.html).
+
+## How the research changes
+
+The December source reviews in `resolvers/reviews.json` are editorial checks, separate from model runs and historical scores. A new session starts from the last decision (or that review), tests it against fetched pages and must include a consequence and a falsifiable follow-up. `pipeline/evidence.mjs` checks distinct fetched URLs and the presence of numeric strings in retrieved text, before writing to the Commons. Numbers embedded only in a PDF or image may fail this check. Meaning, source independence and units still need review. Old reports remain dated snapshots. The fire ledger consolidates two Satellites on Fire entries while keeping their citations.
+
+Run `npm run render` to rebuild the JSON and `npm run pages` for the static report pages. The site's shared styles and interactions live alongside its deployment, outside this data repository. Revert a change in Git and rebuild both outputs to roll it back. The public feed carries selected events. Inspect local records before sharing raw research, candidate correspondence or logs.
 
 ## License
 

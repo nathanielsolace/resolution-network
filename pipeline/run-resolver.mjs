@@ -18,6 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
+import { checkSession, openedPages, decisionSchema, nextQuestion } from "./evidence.mjs";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const LABS = path.resolve(HERE, "..");
 const REGISTRY = JSON.parse(fs.readFileSync(path.join(LABS, "resolvers/registry.json"), "utf8"));
@@ -78,8 +79,9 @@ function logEvent(type, detail) {
 const SESSION_SCHEMA = {
     type: "object",
     additionalProperties: false,
-    required: ["new_organizations", "report_update", "findings_delta", "introduction_candidates", "hardware_proposals", "funding_leads", "accountability_flags", "top_of_mind", "status_line", "run_notes"],
+    required: ["decision", "new_organizations", "report_update", "findings_delta", "introduction_candidates", "hardware_proposals", "funding_leads", "accountability_flags", "top_of_mind", "status_line", "run_notes"],
     properties: {
+      decision: decisionSchema,
       new_organizations: {
         type: "array",
         items: {
@@ -189,6 +191,8 @@ const SESSION_SCHEMA = {
 // The research method lives in METHOD.md (shared) plus resolvers/<id>.md
 // (per-Resolver nuance). This function only fills the placeholders. There is
 // no prompt text in this file on purpose: the method is a public document.
+const review = JSON.parse(fs.readFileSync(path.join(LABS, "resolvers/reviews.json"), "utf8"))[resolverId];
+if (!review) throw Error("Missing starting review in resolvers/reviews.json");
 const METHOD_PATH = path.join(LABS, "METHOD.md");
 const APPROACH_PATH = path.join(LABS, "resolvers", `${resolver.id}.md`);
 
@@ -225,6 +229,8 @@ function buildPrompt(existing, report) {
       ? `JOB 1 - Found the Commons. The dataset is empty; this is the founding session. Establish the first 8 to 15 organization records for this mandate, spread across its methods and regions, each one verified on the live web this session. ${recordRules}`
       : `JOB 1 - Extend the Commons. Find organizations working on this mandate that are NOT in the known-domain list below. Prioritize the regions and methods that are thin in the dataset, and anything named in the report's standing findings as a gap. ${recordRules}`,
     prior_findings: (report.findings || []).map((f) => `- ${f.text}`).join("\n") || "(none yet)",
+    priority: nextQuestion(review, report),
+    roster: existing.map(o => [o.name, o.method, ...(o.regions || [])].join(" | ")).join("\n"),
     known_domains: knownDomains.join(", ") || "(none yet)",
     resolver_approach: fs.existsSync(APPROACH_PATH) ? methodBody(APPROACH_PATH) : "",
   };
@@ -237,7 +243,7 @@ function buildPrompt(existing, report) {
 
 async function runLive(existing, report) {
   const { default: Anthropic } = await import("@anthropic-ai/sdk");
-  const client = new Anthropic();
+  const client = new Anthropic({ maxRetries: 0 });
   const tools = [
     // Plain variants on purpose. The _20260209 "dynamic filtering" variants
     // run a code sandbox around every search; on 2026-09-19 that sandbox ate
@@ -253,6 +259,7 @@ async function runLive(existing, report) {
   ];
   let messages = [{ role: "user", content: buildPrompt(existing, report) }];
   let response;
+  let input = 0, output = 0, searches = 0;
   for (let i = 0; i < 6; i++) {
     // Streaming keeps long web-search sessions alive past the SDK's
     // non-streaming HTTP timeout; finalMessage() returns the complete message.
@@ -263,6 +270,13 @@ async function runLive(existing, report) {
       messages,
     });
     response = await stream.finalMessage();
+    input += response.usage.input_tokens;
+    output += response.usage.output_tokens;
+    searches += response.usage.server_tool_use?.web_search_requests || 0;
+    logEvent("model_usage", `in ${input} / out ${output} tokens / ${searches} searches cumulative on ${response.model}`);
+    if (input > 1000000 || output > 40000 || searches > 12) {
+      throw Error("Session usage exceeded continuation limit");
+    }
     messages = [...messages, { role: "assistant", content: response.content }];
     if (response.stop_reason === "pause_turn") {
       logEvent("run_continued", `server tool loop continued (round ${i + 1})`);
@@ -281,39 +295,21 @@ async function runLive(existing, report) {
   if (response.stop_reason === "refusal") {
     throw new Error("Request was declined by safety classifiers (stop_reason: refusal).");
   }
-  const usage = response.usage;
-  logEvent(
-    "model_usage",
-    `in ${usage.input_tokens} / out ${usage.output_tokens} tokens on ${response.model}`
-  );
+
   // The publication is the submit_session tool call. Its input is already
   // parsed JSON (the SDK parses tool inputs); the honesty gates validate it.
   const submit = response.content.filter((b) => b.type === "tool_use" && b.name === "submit_session").pop();
   if (submit && submit.input && typeof submit.input === "object") {
     logEvent("session_submitted", "publication delivered via submit_session");
-    return normalizeSubmission(submit.input);
+    const result = normalizeSubmission(submit.input);
+    checkSession(result, openedPages(messages), resolver, report);
+    return result;
   }
-  logEvent("session_unsubmitted", "no submit_session call; falling back to text parse (weak)");
+  logEvent("session_unsubmitted", "missing submit_session call");
   if (response.stop_reason === "max_tokens") {
     throw new Error("Session hit max_tokens before calling submit_session; nothing published.");
   }
-  // Fallback: an older-style JSON text block. Walk backwards until one parses.
-  const textBlocks = response.content.filter((b) => b.type === "text").map((b) => b.text);
-  for (let i = textBlocks.length - 1; i >= 0; i--) {
-    const t = textBlocks[i];
-    try {
-      return JSON.parse(t);
-    } catch {
-      const start = t.indexOf("{");
-      const end = t.lastIndexOf("}");
-      if (start !== -1 && end > start) {
-        try {
-          return JSON.parse(t.slice(start, end + 1));
-        } catch { /* keep walking */ }
-      }
-    }
-  }
-  throw new Error("No parseable structured output in response text blocks.");
+  throw Error("Missing submit_session tool call");
 }
 
 // Without strict tool use the model sometimes writes a nested object as a
@@ -350,59 +346,54 @@ function normalizeSubmission(input) {
   return out;
 }
 
-function dryFixture() {
-  return {
-    new_organizations: [],
-    introduction_candidates: [],
-    hardware_proposals: [],
-    funding_leads: [],
-    accountability_flags: [],
-    report_update: {
-      title: "Dry run: pipeline plumbing check",
-      summary_points: ["Dry run only; nothing here publishes."],
-      body: "This is a dry run. No research was performed and nothing here should be published. The pipeline read the Commons and the report, built the prompt, skipped the API call, and exercised the write path end to end.",
-      sources: [],
-    },
-    findings_delta: [],
-    top_of_mind: [],
-    status_line: "",
-    run_notes: "Dry run only.",
-  };
-}
-
 async function main() {
   const existing = readJsonl(orgsPath);
   const report = fs.existsSync(reportPath)
     ? JSON.parse(fs.readFileSync(reportPath, "utf8"))
     : { status_line: null, updated: null, top_of_mind: [], findings: [], updates: [] };
+  if (DRY) {
+    const prompt = buildPrompt(existing, report);
+    if (!prompt.includes((report.decision || review).next)) throw Error("Missing priority");
+    console.log(`${resolver.name}: prompt ready, ${existing.length} records. No API call or publication.`);
+    return;
+  }
   if (args.includes("--print-prompt")) {
     // Show exactly what the model receives this session, then stop. No API
     // call, no log event, nothing written.
     process.stdout.write(buildPrompt(existing, report) + "\n");
     return;
   }
-  logEvent("run_started", `${resolver.name} research session (${existing.length} orgs in commons)${DRY ? " [DRY]" : ""}`);
+  if (report.updated === today || fs.existsSync(path.join(briefsDir, today + ".md"))) {
+    console.log("Already published for this resolver today. Skipping duplicate.");
+    return;
+  }
+  logEvent("run_started", `${resolver.name} research session (${existing.length} orgs in commons)`);
 
   let result;
   try {
-    result = DRY ? dryFixture() : await runLive(existing, report);
+    result = await runLive(existing, report);
   } catch (err) {
-    logEvent("run_failed", String(err.message || err));
+    const reason = String(err.message || err);
+    logEvent("run_failed", reason.startsWith("Evidence check:") ? reason.slice(0,110) :
+      reason.includes("usage exceeded") ? "Session usage exceeded continuation limit" : "Research request failed");
+    execFileSync(process.execPath, [path.join(HERE, "render-data.mjs")], { stdio: "inherit" });
     process.exit(1);
   }
 
   // Honesty gate: drop anything without a loadable source URL.
   const existingDomains = new Set(existing.map((o) => domainOf(o.url)).filter(Boolean));
+  const existingNames = new Set(existing.map(o => o.name.trim().toLowerCase()));
   const accepted = [];
   let dropped = 0;
   for (const org of result.new_organizations || []) {
     const d = domainOf(org.url);
     const hasSources = Array.isArray(org.sources) && org.sources.some((s) => /^https?:\/\//.test(s));
-    if (!d || !hasSources || existingDomains.has(d)) {
+    if (!d || !hasSources || existingDomains.has(d) || existingNames.has(org.name.trim().toLowerCase())) {
       dropped++;
       continue;
     }
     existingDomains.add(d);
+    existingNames.add(org.name.trim().toLowerCase());
     accepted.push({
       ...org,
       added: today,
@@ -508,21 +499,8 @@ async function main() {
     }
   }
 
-  // Quality gate on the report itself: a degenerate or filler update never
-  // publishes. Same spirit as the record gate; an honest silence beats noise.
-  const degenerate = (s) => !s || /placeholder|lorem ipsum/i.test(s);
-  const updateOk =
-    result.report_update &&
-    !degenerate(result.report_update.title) &&
-    !degenerate(result.report_update.body) &&
-    String(result.report_update.body).length >= 200;
-  if (!DRY && result.report_update && !updateOk) {
-    logEvent("update_rejected", "report update failed the quality gate (degenerate or under-length body); nothing published");
-  }
-  if (degenerate(result.status_line)) result.status_line = null;
-  result.top_of_mind = (result.top_of_mind || []).filter((m) => !degenerate(m));
-
-  if (!DRY && updateOk) {
+  // Evidence was checked before the first Commons write.
+  {
     const u = result.report_update;
     // The update archive: one markdown file per session, the report's history.
     const briefPath = path.join(briefsDir, `${today}.md`);
@@ -550,8 +528,9 @@ async function main() {
     const known = new Set((report.findings || []).map((f) => f.text));
     const findings = [...(report.findings || []), ...cleanDelta.filter((f) => !known.has(f.text))];
     const updates = (report.updates || []).filter((x) => x.date !== today);
-    updates.push({ date: today, title: u.title, summary_points: u.summary_points || [], sources: u.sources || [] });
+    updates.push({ date: today, decision: result.decision, title: u.title, summary_points: u.summary_points || [], sources: u.sources || [] });
     const next = {
+      decision: result.decision,
       status_line: result.status_line || report.status_line,
       updated: today,
       top_of_mind: (result.top_of_mind || []).length ? result.top_of_mind : report.top_of_mind,

@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { country, runState } from "./evidence.mjs";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const LABS = path.resolve(HERE, "..");
 const SITE = path.resolve(LABS, "..", "site");
@@ -21,6 +22,8 @@ const readJson = (p, fallback) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync
 const dataDir = path.join(SITE, "data");
 fs.mkdirSync(dataDir, { recursive: true });
 
+const reviews = readJson(path.join(LABS, "resolvers/reviews.json"), {});
+const quality = readJsonl(path.join(LABS, "runs/quality.jsonl"));
 const runLog = readJsonl(path.join(LABS, "runs/log.jsonl"));
 
 const hostOf = (url) => {
@@ -64,7 +67,7 @@ const resolvers = LIVE.map((r) => {
   let sourceCount = 0;
   for (const o of orgs) {
     methods[o.method] = (methods[o.method] || 0) + 1;
-    if (o.hq_country) countries.add(o.hq_country);
+    if (country(o.hq_country)) countries.add(country(o.hq_country));
     sourceCount += (o.sources || []).length;
   }
   return {
@@ -91,6 +94,10 @@ const resolvers = LIVE.map((r) => {
     briefs_published: briefs.length,
     latest_brief: briefs.at(-1) || null,
     last_run: lastRun ? lastRun.ts : null,
+    operations: runState(runs),
+    review: reviews[r.id],
+    decision: readJson(path.join(commonsDir, "report.json"), {}).decision || null,
+    baseline: quality.filter(q => q.resolver === r.id && q.baseline).map(({date,total}) => ({date,total})),
     connections: funnelOf(connections),
     hardware_proposed: hardware.length,
     funding_flagged: funding.length,
@@ -107,7 +114,7 @@ const resolvers = LIVE.map((r) => {
 
 // True union of headquarters countries across every commons (not a max, not a sum).
 const countryUnion = new Set();
-for (const r of resolvers) for (const o of r._orgs) if (o.hq_country) countryUnion.add(o.hq_country);
+for (const r of resolvers) for (const o of r._orgs) if (country(o.hq_country)) countryUnion.add(country(o.hq_country));
 
 // Stewarded datasets (compiled under a previous mandate, held for a queued
 // Resolver) are still published Commons data; network totals include them,
@@ -118,7 +125,7 @@ for (const q of QUEUE) {
   const orgs = readJsonl(path.join(LABS, "commons", q.inherits, "organizations.jsonl"));
   const briefsDir = path.join(LABS, "commons", q.inherits, "briefs");
   for (const o of orgs) {
-    if (o.hq_country) countryUnion.add(o.hq_country);
+    if (country(o.hq_country)) countryUnion.add(country(o.hq_country));
     stewarded.sources_cited += (o.sources || []).length;
   }
   stewarded.orgs_mapped += orgs.length;
@@ -155,7 +162,7 @@ const queue = QUEUE.map((q) => {
     const countries = new Set();
     let sources = 0;
     for (const o of orgs) {
-      if (o.hq_country) countries.add(o.hq_country);
+      if (country(o.hq_country)) countries.add(country(o.hq_country));
       sources += (o.sources || []).length;
     }
     inherited = {
@@ -186,10 +193,16 @@ const queue = QUEUE.map((q) => {
 const network = {
   generated_at: new Date().toISOString(),
   network: REGISTRY.network,
+  schedule: { state: "Paused", since: "2026-08-23", reason: "Awaiting a full fleet test and dedicated incident alerts." },
   resolvers: resolvers.map(({ _orgs, _commonsDir, _briefFiles, _connections, _hardware, _funding, _flags, ...pub }) => pub),
   queue,
   totals,
-  pulse: runLog.slice(-40).reverse(),
+  pulse: runLog.filter(e => ["run_completed","run_failed","run_started","report_updated","brief_published","orgs_added"].includes(e.type))
+    .slice(-80).reverse().map(({ts,resolver,type,detail}) => ({
+      ts, resolver, type,
+      detail: type === "run_failed" ? runState([{ ts, type, detail }]).reason :
+        type === "run_completed" ? "Research session ended" : detail
+    })),
 };
 
 fs.writeFileSync(path.join(dataDir, "network.json"), JSON.stringify(network, null, 2));
@@ -232,7 +245,7 @@ for (const r of resolvers) {
     .map((f) => parseBrief(fs.readFileSync(path.join(r._commonsDir, "briefs", f), "utf8"), f))
     .map((u) => {
       const meta = (state.updates || []).find((x) => x.date === u.date) || {};
-      return { ...u, summary_points: meta.summary_points || [] };
+      return { ...u, decision: meta.decision || null, summary_points: meta.summary_points || [] };
     })
     .reverse(); // newest first
   citedHosts.push(...archive.flatMap((u) => u.sources.map(hostOf)));
@@ -263,6 +276,8 @@ for (const r of resolvers) {
   // data already published in this Resolver's own report and Commons. If the
   // underlying field is empty, the question does not render (see build-pages).
   const qa = [];
+  const priority = state.decision || r.review;
+  if (priority) qa.push({id:"next", q:"What should change after this review?", a:priority.decision + " " + priority.test, sources:priority.sources.map(s => s.url || s)});
   const latestFinding = (state.findings || []).at(-1);
   if (latestFinding) {
     qa.push({
@@ -276,15 +291,15 @@ for (const r of resolvers) {
     const top = coverageByRegion[0];
     qa.push({
       id: "activity",
-      q: "Where are you seeing the most activity right now?",
-      a: `${top.name} holds the largest share of my Commons so far: ${top.count} of ${regionTotal} regional mentions, about ${top.pct} percent. That is where the effort concentrates; it is not the same as where the need is greatest.`,
+      q: "Which region appears most often in the records?",
+      a: `${top.name} holds the largest share of my Commons so far: ${top.count} of ${regionTotal} regional mentions, about ${top.pct} percent. These are mentions in my records. They tell us little about local need.`,
       sources: [],
     });
   }
   if (state.top_of_mind && state.top_of_mind.length) {
     qa.push({
       id: "watching",
-      q: "What are you watching heading into the next session?",
+      q: "What was on your mind at the last run?",
       a: state.top_of_mind.join(" "),
       sources: [],
     });
@@ -310,7 +325,7 @@ for (const r of resolvers) {
     const fl = r._funding.at(-1);
     qa.push({
       id: "funding",
-      q: "What funding is worth chasing right now?",
+      q: "Which funding lead appeared in the archive?",
       a: `${fl.name} (${fl.kind}). ${fl.relevance}`,
       sources: fl.sources || [],
     });
@@ -334,6 +349,8 @@ for (const r of resolvers) {
   const report = {
     generated_at: network.generated_at,
     resolver: r.id,
+    review: r.review,
+    decision: state.decision || null,
     premise: reg.report ? reg.report.premise : null,
     drive: reg.drive || null,
     chain: reg.chain || null,

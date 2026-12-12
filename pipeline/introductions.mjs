@@ -66,6 +66,9 @@ function logEvent(resolver, type, detail) {
   console.log(`[${ev.ts}] ${type}: ${detail}`);
 }
 
+const warnings = {
+  "terra-2026-08-05-1": "Check the existing INTA and AGROSAVIA projects in resolvers/reviews.json. Verify the seed banks need this exchange before approving."
+};
 if (action === "list") {
   if (!all.length) {
     console.log("No introductions in any ledger yet. Resolvers propose them during research sessions.");
@@ -77,6 +80,7 @@ if (action === "list") {
     if (!rows.length) continue;
     console.log(`\n${state.toUpperCase()} (${rows.length})`);
     for (const r of rows) {
+      if (warnings[r.id]) console.log("  Review: " + warnings[r.id]);
       console.log(`  ${r.id}  ${r.org_a}  <->  ${r.org_b}  (proposed ${r.proposed})`);
     }
   }
@@ -94,6 +98,13 @@ if (!row) {
   process.exit(1);
 }
 
+if (warnings[id]) {
+  console.warn(warnings[id]);
+  if (action === "approve" && !note?.trim()) {
+    console.error("Use --note to record the distinct need you verified.");
+    process.exit(1);
+  }
+}
 if (action === "show") {
   console.log(`\n${row.id}  [${row.state}]  drafted by ${row.resolver.toUpperCase()} on ${row.proposed}`);
   console.log(`\n${row.org_a}  <->  ${row.org_b}`);
